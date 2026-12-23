@@ -68,11 +68,17 @@
   <div class="kicker">Kalunga · A terceira viagem</div>
   <h1>KALUNGA DIGITAL</h1>
   <div class="hook">E se Ouro Preto teve heróis anônimos no tempo da escravidão?</div>
-  <p class="lead">Seis edições em quadrinhos de ficção histórica, de autoria quilombola, para a sua rede inteira ler por 12 meses — acesso no hub, sem cadastro de aluno e sem entregar a obra em arquivo solto.</p>
-  <a class="cta" href="#licenca">Ver a licença da minha rede</a>
-  <a class="cta2" href="#acesso">Já tenho código</a>
+  <p class="lead">Menos de R$ 1 por aluno/ano nas redes a partir de 12 mil alunos. Por esse valor, a rede inteira tem acesso ilimitado por 12 meses a tudo isto: as 6 edições completas de Kalunga — A terceira viagem, a plataforma educacional para todos os professores, alunos e profissionais da educação do município ou do estado, unidades didáticas, roteiro de mediação e banco de atividades. O acesso é feito com um código próprio da rede, sem cadastro de aluno. O pagamento é único, uma vez por ano. Para saber o custo exato da sua rede, use a calculadora abaixo.</p>
 </div></header>
 <main class="wrap">
+  <h2 id="acesso">Acesso da rede contratada</h2>
+  <section class="gate">
+    <p>Digite o código de acesso da sua rede. Ele vale pelo período do contrato.</p>
+    <input id="codigo" placeholder="CÓDIGO DA REDE" autocomplete="off">
+    <button onclick="entrarVenda()">Entrar</button>
+    <div class="erro" id="erro"></div>
+    <div class="ok" id="ok"></div>
+  </section>
   <section class="proof">
     <div><b>6</b><span>edições concluídas, leitura completa no hub</span></div>
     <div><b>9</b><span>centros culturais de Belo Horizonte abriram as portas em um dia</span></div>
@@ -109,14 +115,8 @@
   <details><summary>Como professores e alunos entram?</summary><p>Por link e código próprio da rede, distribuído internamente pela secretaria. Sem conta individual, sem cadastro de aluno, sem coleta de dados pessoais de estudantes.</p></details>
   <details><summary>E se o código vazar?</summary><p>Troca-se o código sem custo e a secretaria recebe o novo. O controle é do contrato, não de punição a escola.</p></details>
   <details><summary>Como sabemos se está sendo usado?</summary><p>Contagem agregada de acessos por rede e período, para relatório à secretaria — uso medido sem vigiar criança. Aviso de renovação 90 e 30 dias antes do fim da vigência.</p></details>
-  <h2 id="acesso">Acesso da rede contratada</h2>
-  <section class="gate">
-    <p>Digite o código de acesso da sua rede. Ele vale pelo período do contrato.</p>
-    <input id="codigo" placeholder="CÓDIGO DA REDE" autocomplete="off">
-    <button onclick="entrarVenda()">Entrar</button>
-    <div class="erro" id="erro"></div>
-    <div class="ok" id="ok"></div>
-  </section>
+  <a class="cta" href="#licenca">Ver a licença da minha rede</a>
+  <a class="cta2" href="#acesso">Já tenho código</a>
 </main>
 <footer>Kalunga — A terceira viagem · Joelton Lima, antropólogo, geógrafo e escritor<br>Quilombola da Comunidade Mato do Tição, Jaboticatubas/MG · Página de demonstração da licença digital — não é o site oficial</footer>
 </div>
