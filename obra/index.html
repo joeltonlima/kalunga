@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="../assets/capa-1.webp" />
+    <meta name="description" content="Kalunga — A terceira viagem: ficção histórica em quadrinhos sobre uma rede secreta de fugas para os quilombos nas Minas do século XVIII. Leia as 10 primeiras páginas de cada edição." />
+    <meta property="og:title" content="Kalunga — A terceira viagem" />
+    <meta property="og:description" content="Uma rede secreta. Um reino de gente. HQ de autoria quilombola, material pedagógico suplementar da Lei nº 10.639/2003." />
+    <meta property="og:image" content="https://joeltonlima.github.io/kalunga/assets/og-capa-1.jpg" />
+    <meta property="og:url" content="https://joeltonlima.github.io/kalunga/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="image" href="../assets/backdrop.webp" />
+    <link rel="preload" as="image" href="../assets/capa-1.webp" />
+    <title>Kalunga — A terceira viagem · Site da obra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #f4ecda;
+        --bg-soft: #ede2c9;
+        --panel: #fbf6ea;
+        --ink: #241a10;
+        --ink-soft: #5c4a2f;
+        --gold: #a8741a;
+        --gold-bright: #c98f1f;
+        --line: #d8c9a3;
+        --night: #181008;
+        --serra: #33506e;
+        --ok: #2e6b34;
+        --bad: #9c2b1e;
+        --shadow: 0 10px 30px rgba(36, 26, 16, .18);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #161009;
+          --bg-soft: #1e1608;
+          --panel: #211809;
+          --ink: #f2e7cf;
+          --ink-soft: #c9b384;
+          --gold: #e8b24b;
+          --gold-bright: #f0bd55;
+          --line: #4a3a1e;
+          --night: #0d0903;
+          --serra: #7ea6c9;
+          --ok: #7fc488;
+          --bad: #ef9a8d;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .5);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Spectral", Georgia, "Times New Roman", serif;
+        font-size: 1.06rem;
+        line-height: 1.6;
+        text-align: justify;
+        hyphens: auto;
+      }
+      h1, h2, h3, h4, .display { font-family: "Playfair Display", Georgia, serif; line-height: 1.15; text-align: left; }
+      img { max-width: 100%; }
+      a { color: var(--gold); }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- nav ---------- */
+      .topnav {
+        position: sticky; top: 0; z-index: 40;
+        background: var(--night);
+        border-bottom: 2px solid var(--gold);
+      }
+      .topnav .wrap { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+      .brand { font-family: "Playfair Display", serif; font-weight: 900; letter-spacing: .14em; color: #e8b24b; font-size: 1.05rem; margin-right: auto; text-decoration: none; }
+      .brand small { display: block; letter-spacing: .3em; font-size: .56rem; font-weight: 500; color: #d9c9a8; }
+      .topnav nav { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+      .topnav nav a {
+        color: #f5ecdc; text-decoration: none; font-size: .92rem;
+        padding: 8px 10px; min-height: 36px; display: inline-flex; align-items: center; border-radius: 4px;
+      }
+      .topnav nav a:hover, .topnav nav a:focus-visible { background: rgba(232, 178, 75, .18); color: #e8b24b; }
+
+      /* ---------- hero ---------- */
+      .hero { position: relative; background: var(--night); color: #f5ecdc; overflow: hidden; }
+      .hero::before { content: ""; position: absolute; inset: 0; background: url("../assets/backdrop.webp") center 18% / cover no-repeat; opacity: .5; }
+      .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,10,3,.94) 0%, rgba(16,10,3,.82) 46%, rgba(16,10,3,.45) 100%), linear-gradient(0deg, rgba(16,10,3,.9), transparent 45%); }
+      .hero .wrap { position: relative; z-index: 1; }
+      .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 34px 0 6px; }
+      .strip img { width: 100%; aspect-ratio: 2/2.6; object-fit: cover; object-position: top; border-radius: 6px; border: 2px solid var(--gold); box-shadow: var(--shadow); display: block; }
+      .banner-img { margin: 30px 0 6px; }
+      .banner-img img { width: 100%; max-height: 420px; object-fit: cover; object-position: center 22%; border-radius: 8px; border: 2px solid var(--gold); box-shadow: var(--shadow); display: block; }
+      .banner-img figcaption { text-align: center; color: var(--ink-soft); font-size: .88rem; font-style: italic; margin-top: 10px; }
+      @media (max-width: 820px) { .strip { grid-template-columns: repeat(3, 1fr); } .hero::after { background: linear-gradient(180deg, rgba(16,10,3,.72), rgba(16,10,3,.94) 62%); } }
+      .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding-top: 44px; padding-bottom: 52px; }
+      .hero .kicker { color: #e8b24b; letter-spacing: .28em; font-size: .78rem; text-transform: uppercase; margin: 0 0 14px; }
+      .hero h1 { font-size: clamp(3rem, 9vw, 5.6rem); font-weight: 900; margin: 0; color: #f5ecdc; letter-spacing: .02em; }
+      .hero h1 span { color: #e8b24b; }
+      .hero .sub { font-size: clamp(1.15rem, 2.6vw, 1.5rem); font-style: italic; color: #e9dcbc; margin: 10px 0 0; }
+      .hero .lede { color: #d9c9a8; max-width: 34rem; margin: 18px 0 26px; }
+      .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; padding: 10px 22px; border-radius: 4px;
+        font-family: "Spectral", serif; font-size: 1rem; font-weight: 600;
+        text-decoration: none; cursor: pointer; border: 2px solid transparent;
+      }
+      .btn-gold { background: #e8b24b; color: #181008; border-color: #e8b24b; }
+      .btn-gold:hover { background: #f0bd55; }
+      .btn-ghost { background: transparent; color: #f5ecdc; border-color: #8a744a; }
+      .btn-ghost:hover { border-color: #e8b24b; color: #e8b24b; }
+      .btn-dark { background: var(--night); color: #f5ecdc; border-color: var(--night); }
+      .btn-outline { background: transparent; color: var(--ink); border-color: var(--gold); }
+      .btn-outline:hover { background: var(--gold); color: #fff8ea; }
+      .hero figure { margin: 0; justify-self: center; }
+      .hero figure img { width: min(340px, 78vw); border: 3px solid #e8b24b; box-shadow: 14px 14px 0 rgba(232, 178, 75, .22); display: block; }
+      .hero figure figcaption { text-align: center; color: #d9c9a8; font-size: .85rem; margin-top: 22px; font-style: italic; }
+      .hero .facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 30px; color: #d9c9a8; font-size: .95rem; }
+      .hero .facts b { color: #e8b24b; font-family: "Playfair Display", serif; font-size: 1.25rem; display: block; }
+
+      /* ---------- sections ---------- */
+      section { padding: 64px 0 8px; }
+      .sec-head { max-width: 44rem; margin-bottom: 30px; }
+      .sec-head .kicker { color: var(--gold); letter-spacing: .28em; font-size: .75rem; text-transform: uppercase; margin: 0 0 8px; font-weight: 600; }
+      .sec-head h2 { font-size: clamp(1.9rem, 5vw, 2.7rem); margin: 0 0 10px; font-weight: 900; }
+      .sec-head p { color: var(--ink-soft); margin: 0; }
+      .band { background: var(--bg-soft); padding-bottom: 56px; margin-top: 56px; }
+
+      /* ---------- editions ---------- */
+      .eds { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 26px; }
+      .ed { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+      .ed img { width: 100%; aspect-ratio: 2 / 2.35; object-fit: cover; object-position: top; display: block; }
+      .ed .body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+      .ed .num { color: var(--gold); letter-spacing: .22em; font-size: .72rem; text-transform: uppercase; font-weight: 600; margin: 0; }
+      .ed h3 { margin: 0; font-size: 1.45rem; font-weight: 700; }
+      .ed p.sinopse { margin: 0; color: var(--ink-soft); font-size: .98rem; flex: 1; }
+      .ed .meta { font-size: .85rem; color: var(--ink-soft); border-top: 1px dashed var(--line); padding-top: 10px; }
+
+      /* ---------- characters ---------- */
+      .chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+      .char { border-top: 3px solid var(--gold); background: var(--panel); padding: 18px 20px; border-radius: 0 0 6px 6px; box-shadow: var(--shadow); }
+      .char h3 { margin: 0 0 2px; font-size: 1.3rem; }
+      .char .papel { color: var(--gold); font-style: italic; margin: 0 0 8px; font-size: .95rem; }
+      .char p { margin: 0; color: var(--ink-soft); font-size: .97rem; }
+
+      /* ---------- quiz ---------- */
+      .quiz-box { background: var(--night); color: #f5ecdc; border-radius: 8px; padding: 30px clamp(18px, 4vw, 40px) 36px; box-shadow: var(--shadow); }
+      .quiz-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; color: #d9c9a8; font-size: .92rem; }
+      .quiz-top .score b { color: #e8b24b; font-size: 1.2rem; }
+      .quiz-bar { height: 8px; background: rgba(232, 178, 75, .18); border-radius: 99px; margin: 14px 0 26px; overflow: hidden; }
+      .quiz-bar i { display: block; height: 100%; width: 0; background: #e8b24b; transition: width .4s ease; }
+      .quiz-q { font-family: "Playfair Display", serif; font-size: clamp(1.3rem, 3.4vw, 1.8rem); font-weight: 700; line-height: 1.35; margin: 0 0 8px; }
+      .quiz-tag { color: #e8b24b; letter-spacing: .2em; font-size: .72rem; text-transform: uppercase; margin: 0 0 12px; }
+      .quiz-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+      .quiz-btns button {
+        min-height: 64px; font-size: 1.25rem; font-family: "Playfair Display", serif; font-weight: 900; letter-spacing: .06em;
+        border-radius: 6px; cursor: pointer; border: 2px solid #e8b24b; background: transparent; color: #f5ecdc;
+      }
+      .quiz-btns button:hover:not(:disabled) { background: rgba(232, 178, 75, .16); }
+      .quiz-btns button:disabled { opacity: .55; cursor: default; }
+      .quiz-btns button.picked-ok { background: #2e6b34; border-color: #2e6b34; color: #fff; opacity: 1; }
+      .quiz-btns button.picked-bad { background: #9c2b1e; border-color: #9c2b1e; color: #fff; opacity: 1; }
+      .quiz-feedback { margin-top: 22px; border-left: 4px solid #e8b24b; padding: 4px 0 4px 16px; display: none; }
+      .quiz-feedback.show { display: block; }
+      .quiz-feedback .verdict { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.2rem; margin: 0 0 4px; }
+      .quiz-feedback .verdict.ok { color: #8fd694; }
+      .quiz-feedback .verdict.bad { color: #f0a294; }
+      .quiz-feedback p { margin: 0 0 6px; color: #e9dcbc; }
+      .quiz-feedback .na-kalunga { color: #d9c9a8; font-style: italic; font-size: .95rem; }
+      .quiz-next { margin-top: 18px; display: none; }
+      .quiz-next.show { display: inline-flex; }
+      .quiz-end { text-align: center; padding: 12px 0 4px; }
+      .quiz-end .big { font-family: "Playfair Display", serif; font-size: clamp(2rem, 6vw, 3rem); font-weight: 900; color: #e8b24b; margin: 0; }
+      .quiz-end p { color: #e9dcbc; max-width: 32rem; margin: 10px auto 20px; }
+
+      /* ---------- study ---------- */
+      .timeline { list-style: none; margin: 0; padding: 0; }
+      .timeline li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+      .timeline .ano { font-family: "Playfair Display", serif; font-weight: 900; color: var(--gold); font-size: 1.15rem; }
+      .timeline p { margin: 0; }
+      .timeline p b { display: block; }
+      .timeline p span { color: var(--ink-soft); font-size: .96rem; }
+      .gloss { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 8px; }
+      .gloss div { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+      .gloss dt { font-family: "Playfair Display", serif; font-weight: 700; font-size: 1.08rem; color: var(--gold); }
+      .gloss dd { margin: 4px 0 0; color: var(--ink-soft); font-size: .95rem; }
+      .lei { background: var(--night); color: #f5ecdc; border-radius: 8px; padding: 26px clamp(18px, 4vw, 36px); margin-top: 30px; }
+      .lei h3 { color: #e8b24b; margin: 0 0 8px; font-size: 1.4rem; }
+      .lei p { margin: 0 0 8px; color: #e9dcbc; }
+      .lei p:last-child { margin-bottom: 0; }
+
+      /* ---------- africa ---------- */
+      .africa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
+      .africa-col h3 { font-size: 1.5rem; margin: 0 0 4px; }
+      .africa-col .sub { color: var(--gold); font-style: italic; margin: 0 0 14px; }
+      .africa-col article { border-top: 1px solid var(--line); padding: 12px 0; }
+      .africa-col article h4 { margin: 0 0 4px; font-family: "Playfair Display", serif; font-size: 1.12rem; }
+      .africa-col article p { margin: 0; color: var(--ink-soft); font-size: .97rem; }
+
+      /* ---------- author ---------- */
+      .author { display: grid; grid-template-columns: 300px 1fr; gap: 36px; align-items: start; }
+      .author figure { margin: 0; }
+      .author figure img { width: 100%; border-radius: 6px; border: 3px solid var(--gold); display: block; }
+      .author figure figcaption { font-size: .85rem; color: var(--ink-soft); margin-top: 8px; font-style: italic; text-align: center; }
+      .author h3 { font-size: 1.7rem; margin: 0 0 4px; }
+      .author .quem { color: var(--gold); font-style: italic; margin: 0 0 14px; }
+      .cv { list-style: none; margin: 18px 0 0; padding: 0; }
+      .cv li { padding: 9px 0 9px 22px; border-bottom: 1px dashed var(--line); position: relative; }
+      .cv li::before { content: "◆"; color: var(--gold); position: absolute; left: 0; font-size: .7rem; top: 15px; }
+      .cv li b { font-family: "Playfair Display", serif; }
+
+      /* ---------- schools / project ---------- */
+      .price-table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); }
+      .price-table th { background: var(--night); color: #f5ecdc; text-align: left; padding: 12px 16px; font-family: "Playfair Display", serif; }
+      .price-table td { padding: 12px 16px; border-top: 1px solid var(--line); }
+      .price-table td:last-child { font-weight: 700; }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+      .two-col > *, .author > *, .hero .wrap > *, .eds > *, .chars > *, .africa-grid > * { min-width: 0; }
+      .copy-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+      .copy-row code { background: var(--bg-soft); border: 1px dashed var(--gold); padding: 10px 14px; border-radius: 4px; font-size: .95rem; }
+      .copy-msg { font-size: .88rem; color: var(--ok); min-height: 1.2em; }
+
+      footer { margin-top: 72px; background: var(--night); color: #d9c9a8; padding: 34px 0 44px; }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 34px; justify-content: space-between; }
+      footer b { color: #e8b24b; font-family: "Playfair Display", serif; letter-spacing: .1em; }
+      footer a { color: #f5ecdc; }
+      footer p { margin: 0; font-size: .92rem; max-width: 30rem; }
+
+      /* ---------- reader ---------- */
+      .reader { position: fixed; inset: 0; z-index: 100; background: rgba(10, 6, 2, .97); display: none; flex-direction: column; }
+      .reader.open { display: flex; }
+      .reader-head { display: flex; align-items: center; gap: 14px; padding: 12px 18px; color: #f5ecdc; border-bottom: 1px solid rgba(232, 178, 75, .35); }
+      .reader-head .t { font-family: "Playfair Display", serif; font-weight: 700; font-size: 1.05rem; }
+      .reader-head .t small { display: block; color: #d9c9a8; font-family: "Spectral", serif; font-weight: 400; font-size: .8rem; }
+      .reader-close { margin-left: auto; background: transparent; border: 2px solid #e8b24b; color: #e8b24b; border-radius: 4px; min-width: 44px; min-height: 44px; font-size: 1.2rem; cursor: pointer; }
+      .reader-stage { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 14px; position: relative; }
+      .reader-stage img { max-height: 100%; max-width: min(620px, 94vw); box-shadow: 0 18px 50px rgba(0, 0, 0, .6); }
+      .reader-nav { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 12px 16px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); color: #f5ecdc; }
+      .reader-nav button { min-width: 52px; min-height: 48px; border-radius: 4px; border: 2px solid #e8b24b; background: transparent; color: #e8b24b; font-size: 1.3rem; cursor: pointer; padding: 6px 18px; }
+      .reader-nav button:disabled { opacity: .35; cursor: default; }
+      .reader-count { font-size: .95rem; color: #d9c9a8; min-width: 130px; text-align: center; }
+      .reader-end { text-align: center; color: #f5ecdc; max-width: 30rem; padding: 20px; }
+      .reader-end h3 { color: #e8b24b; font-size: 1.8rem; margin: 0 0 10px; }
+      .reader-end p { color: #e9dcbc; }
+      .reader-end .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+
+      @media (max-width: 820px) {
+        .hero .wrap { grid-template-columns: 1fr; padding-top: 32px; }
+        .hero figure { order: -1; }
+        .hero figure img { width: min(230px, 62vw); }
+        .author { grid-template-columns: 1fr; }
+        .author figure { max-width: 260px; margin: 0 auto; }
+        .two-col { grid-template-columns: 1fr; }
+        .quiz-btns { grid-template-columns: 1fr; }
+        .timeline li { grid-template-columns: 84px 1fr; gap: 10px; }
+        section { padding-top: 48px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .quiz-bar i { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topnav">
+      <div class="wrap">
+        <a class="brand" href="#inicio">KALUNGA<small>A TERCEIRA VIAGEM</small></a>
+        <nav aria-label="Seções do site">
+          <a href="#obra">A Obra</a>
+          <a href="#jogar">Jogar</a>
+          <a href="#estudar">Estudar</a>
+          <a href="#africa">África em Foco</a>
+          <a href="#autor">O Autor</a>
+          <a href="#escolas">Para Escolas</a>
+          <a href="../licenca/">Licença Digital</a>
+          <a href="#projeto">Projeto Kalunga</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <div class="hero" id="inicio">
+      <div class="wrap">
+        <div>
+          <p class="kicker">Ficção histórica em quadrinhos · Minas Gerais, século XVIII</p>
+          <h1>KALUNGA <span>— A terceira viagem</span></h1>
+          <p class="sub">“Uma rede secreta. Um reino de gente.”</p>
+          <p class="lede">Na Vila Rica do ciclo do ouro, uma rede clandestina — a Kalunga — ajuda pessoas escravizadas a fugir para os quilombos. Seis edições de aventura, fé e inteligência coletiva, escritas por um pesquisador que estuda africanidades há duas décadas. Leia as 10 primeiras páginas de cada edição, jogue, estude e descubra a África que a história oficial esqueceu de contar.</p>
+          <div class="cta">
+            <a class="btn btn-gold" href="#obra">Ler as prévias</a>
+            <a class="btn btn-ghost" href="#jogar">Jogar: Certo ou Errado</a>
+          </div>
+          <div class="facts">
+            <div><b>6</b> edições publicadas</div>
+            <div><b>42</b> páginas coloridas por edição</div>
+            <div><b>Lei 10.639/2003</b> material pedagógico suplementar</div>
+          </div>
+        </div>
+        <figure>
+          <img id="heroImg" src="../assets/capa-1.webp" fetchpriority="high" alt="Capa da edição nº 1 de Kalunga: Bimba, Peba, Titita, Chico Rei, Benedito e Irmã Efigênia diante das igrejas de Vila Rica ao entardecer" />
+          <figcaption>Edição nº 1 — a rede se apresenta.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ================= A OBRA ================= -->
+    <section id="obra">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">A obra</p>
+          <h2>Seis edições, uma rede</h2>
+          <p>Cada edição tem 42 páginas coloridas e se lê sozinha — mas é juntas que elas revelam o tamanho da Kalunga. Abra qualquer capa e leia as <strong>10 primeiras páginas</strong> aqui mesmo.</p>
+        </div>
+        <div class="eds" id="eds"></div>
+      </div>
+    </section>
+
+    <!-- ================= PERSONAGENS ================= -->
+    <section id="personagens">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Quem carrega a rede</p>
+          <h2>Os personagens</h2>
+        </div>
+        <div class="chars">
+          <div class="char">
+            <h3>Bimba</h3>
+            <p class="papel">O menino capoeirista</p>
+            <p>Pré-adolescente criado na casa-grande de um comerciante de tecidos de Vila Rica. Ouvido atento, perna ligeira e ginga de capoeira: é ele quem ouve o que não devia — e corre para avisar a rede.</p>
+          </div>
+          <div class="char">
+            <h3>Peba</h3>
+            <p class="papel">Francisco Anunciação, o tropeiro</p>
+            <p>Tropeiro forte das rotas Vila Rica–Rio de Janeiro. Nele habitam três orixás — Oxóssi, Xangô e Nanã — e é a estrada quem paga o preço quando essa herança desperta.</p>
+          </div>
+          <div class="char">
+            <h3>Titita</h3>
+            <p class="papel">A jogadora, capitã da rede</p>
+            <p>Serva letrada — fala francês, lê, escreve e faz contas — que arrancou a própria liberdade de um testamento escondido e virou baronesa e capitã. Não é a peça do tabuleiro: é a jogadora.</p>
+          </div>
+          <div class="char">
+            <h3>Chico Rei</h3>
+            <p class="papel">Francisco da Natividade, o cérebro</p>
+            <p>Galanga, rei no Congo, escravizado no Brasil, financia as operações em segredo. Libertou os seus um por um, comprou a Mina da Encardideira e fundou a rede: um reino de gente.</p>
+          </div>
+          <div class="char">
+            <h3>Benedito Meia-Légua</h3>
+            <p class="papel">O velho cego que tudo escuta</p>
+            <p>Na esquina, com a cuia de esmolas, ouve e “vê” sem ser percebido. Mestre de armadilhas e enganação, é o primeiro a vestir o manto do Meia-Légua — e as fontes o registraram morto. As fontes não sabiam de tudo.</p>
+          </div>
+          <div class="char">
+            <h3>Irmã Efigênia</h3>
+            <p class="papel">O elo com as irmandades</p>
+            <p>Jovem inteligente, ex-escravizada do padre Bento. Liga a rede à Igreja e às irmandades negras da época — é por dentro das procissões que muita gente some para a liberdade.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= JOGAR ================= -->
+    <div class="strip" aria-hidden="true"><img src="../assets/e1-p02.webp" alt="" loading="lazy" /><img src="../assets/e2-p02.webp" alt="" loading="lazy" /><img src="../assets/e3-p02.webp" alt="" loading="lazy" /><img src="../assets/e4-p02.webp" alt="" loading="lazy" /><img src="../assets/e5-p02.webp" alt="" loading="lazy" /><img src="../assets/e6-p02.webp" alt="" loading="lazy" /></div>
+    <section id="jogar" class="band">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Jogar</p>
+          <h2>Certo ou errado?</h2>
+          <p>Dez afirmações sobre a História e a Geografia das Minas setecentistas — o mundo da Kalunga. Leia, julgue e confira a explicação. No fim, veja quantas lamparinas você acendeu.</p>
+        </div>
+        <div class="quiz-box" id="quizBox">
+          <div class="quiz-top">
+            <span id="quizStep">Pergunta 1 de 10</span>
+            <span class="score">Acertos: <b id="quizScore">0</b></span>
+          </div>
+          <div class="quiz-bar"><i id="quizBar"></i></div>
+          <div id="quizMain">
+            <p class="quiz-tag" id="quizTag"></p>
+            <p class="quiz-q" id="quizQ"></p>
+            <div class="quiz-btns">
+              <button type="button" id="btnCerto">✓ CERTO</button>
+              <button type="button" id="btnErrado">✗ ERRADO</button>
+            </div>
+            <div class="quiz-feedback" id="quizFeedback">
+              <p class="verdict" id="quizVerdict"></p>
+              <p id="quizWhy"></p>
+              <p class="na-kalunga" id="quizKalunga"></p>
+            </div>
+            <button type="button" class="btn btn-gold quiz-next" id="quizNext">Próxima →</button>
+          </div>
+          <div class="quiz-end" id="quizEnd" hidden>
+            <p class="big" id="quizFinal"></p>
+            <p id="quizFinalMsg"></p>
+            <div class="cta" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold" id="quizRestart">Jogar de novo</button>
+              <a class="btn btn-ghost" href="#obra">Ler as edições</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ESTUDAR ================= -->
+    <section id="estudar">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Para estudar</p>
+          <h2>A História por trás da ficção</h2>
+          <p>A Kalunga é ficção — mas o mundo dela é o das fontes. Use esta aba para estudar antes, durante ou depois da leitura: linha do tempo, glossário e a ponte com a sala de aula.</p>
+        </div>
+
+        <h3 style="font-size:1.4rem;margin:0 0 6px;">Linha do tempo — do Congo à Lei 10.639</h3>
+        <ul class="timeline">
+          <li><span class="ano">Séc. XV–XVII</span><p><b>O Reino do Congo</b><span>Um dos grandes Estados da África Central: diplomacia com Portugal desde os anos 1480, reis que escreviam cartas em português e uma corte letrada. É de lá que vem Galanga, o futuro Chico Rei.</span></p></li>
+          <li><span class="ano">1693–1695</span><p><b>O ouro aparece em Minas</b><span>As descobertas de ouro de aluvião nos ribeirões da região das Minas disparam a maior corrida do ouro do século XVIII e povoam o interior da América portuguesa.</span></p></li>
+          <li><span class="ano">1720</span><p><b>Nasce a capitania de Minas Gerais</b><span>A região é separada da capitania de São Paulo. Vila Rica (hoje Ouro Preto) vira o coração econômico da colônia — e da trama da Kalunga.</span></p></li>
+          <li><span class="ano">1729</span><p><b>Diamantes no Arraial do Tijuco</b><span>A descoberta dos diamantes (atual Diamantina) leva a Coroa a demarcar o Distrito Diamantino e a controlar a extração com mão de ferro.</span></p></li>
+          <li><span class="ano">1747</span><p><b>O Reinado de Chico Rei (tradição)</b><span>Segundo a tradição oral registrada por historiadores e escritores, Galanga — já Francisco da Natividade — é coroado rei no Reinado do Rosário, em Vila Rica. A edição nº 4 reconstrói essa história distinguindo tradição de documento.</span></p></li>
+          <li><span class="ano">1748</span><p><b>A carta chega ao Rio</b><span>O ano da edição nº 5: denúncias, contratadores e capitães-do-mato apertam o cerco sobre as redes de fuga das Minas.</span></p></li>
+          <li><span class="ano">1789</span><p><b>Inconfidência Mineira</b><span>A conspiração contra a derrama é denunciada; Tiradentes é executado em 1792. As Minas do fim do século fervem entre o ouro que escasseia e as ideias que circulam.</span></p></li>
+          <li><span class="ano">1881</span><p><b>A Noite de Sant'Ana</b><span>Em São Mateus, no Espírito Santo, Benedito Meia-Légua lidera a fuga em massa que a edição nº 6 reconta — e que as fontes registraram do jeito delas.</span></p></li>
+          <li><span class="ano">1888</span><p><b>Abolição</b><span>A Lei Áurea extingue legalmente a escravidão — sem terra, sem indenização e sem integração para os libertos. A luta por memória e direitos continua.</span></p></li>
+          <li><span class="ano">2003</span><p><b>Lei nº 10.639</b><span>O ensino de História e Cultura Afro-Brasileira e Africana torna-se obrigatório nas escolas. É para essa sala de aula que a Kalunga também foi escrita.</span></p></li>
+        </ul>
+
+        <h3 style="font-size:1.4rem;margin:34px 0 6px;">Glossário da serra</h3>
+        <dl class="gloss">
+          <div><dt>Kalunga</dt><dd>Palavra de origem banto (quimbundo/quicongo): o mar, a imensidão — e a linha que separa o mundo dos vivos do mundo dos ancestrais. Na HQ, é o nome da rede de fugas.</dd></div>
+          <div><dt>Lavra</dt><dd>Local de extração do ouro: nos rios (aluvião), nos cascalhos ou nas encostas e veios das serras.</dd></div>
+          <div><dt>Quinto</dt><dd>O imposto real de 20% (um quinto) sobre todo o ouro extraído, cobrado nas Casas de Fundição.</dd></div>
+          <div><dt>Alforria</dt><dd>A libertação legal de uma pessoa escravizada, registrada em carta de alforria — comprada, herdada ou concedida.</dd></div>
+          <div><dt>Irmandade</dt><dd>Associação religiosa leiga. As irmandades do Rosário dos Pretos reuniam africanos e afrodescendentes, elegiam reis e rainhas do Congo e ajudavam a comprar alforrias.</dd></div>
+          <div><dt>Tumbeiro</dt><dd>O navio negreiro da travessia atlântica, assim chamado pelo número de mortos que carregava.</dd></div>
+          <div><dt>Quilombo</dt><dd>Comunidade de pessoas que fugiram da escravidão — de esconderijos temporários a verdadeiras cidades, como Palmares.</dd></div>
+          <div><dt>Capitão-do-mato</dt><dd>Caçador profissional de fugitivos, contratado para patrulhar estradas e serras e destruir quilombos.</dd></div>
+          <div><dt>Contratador</dt><dd>Particular que arrematava da Coroa o direito de cobrar impostos ou explorar diamantes — e lucrava com o sistema.</dd></div>
+          <div><dt>Tropeiro</dt><dd>Condutor das tropas de mulas que ligavam Minas ao Rio de Janeiro e a São Paulo, levando ouro e trazendo mercadorias — e, na Kalunga, muito mais que mercadorias.</dd></div>
+        </dl>
+
+        <div class="lei">
+          <h3>Kalunga na sala de aula — Lei nº 10.639/2003</h3>
+          <p>A Lei nº 10.639/2003 tornou obrigatório o ensino de História e Cultura Afro-Brasileira e Africana na educação básica. A Kalunga foi concebida como <strong>material pedagógico suplementar</strong> para esse trabalho: ficção histórica com rigor de pesquisa, protagonismo negro e pontos de parada naturais para debate.</p>
+          <p>A coleção acompanha o <strong>Suplemento Didático Kalunga</strong>, com roteiros de leitura, conceitos históricos explicados, missões de pesquisa em fontes confiáveis e propostas de produção — alinhado às competências gerais da BNCC para os anos finais do Ensino Fundamental e o Ensino Médio.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ÁFRICA EM FOCO ================= -->
+    <section id="africa" class="band">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">África em foco</p>
+          <h2>O que atravessou o Atlântico</h2>
+          <p>Nos séculos do tráfico transatlântico, milhões de africanos foram arrancados de sociedades com línguas, ciências e Estados próprios. Essa herança não ficou para trás: ela atravessou o mar com eles — e aparece, página a página, na Kalunga.</p>
+        </div>
+        <figure class="banner-img"><img src="../assets/e4-p01.webp" alt="Página da edição nº 4 de Kalunga, Galanga" loading="lazy" /><figcaption>Edição nº 4 — Galanga: o mundo africano que atravessou o Atlântico.</figcaption></figure>
+        <div class="africa-grid">
+          <div class="africa-col">
+            <h3>Línguas</h3>
+            <p class="sub">A África que fala no nosso português</p>
+            <article>
+              <h4>Centenas de línguas bantas</h4>
+              <p>O quimbundo e o quicongo — línguas da África Centro-Ocidental, de onde partiu grande parte dos africanos trazidos para Minas — deixaram centenas de palavras no português do Brasil: <em>moleque, quitanda, cafuné, caçula, fubá, dendê</em> (este, do quimbundo) e <em>kalunga</em>.</p>
+            </article>
+            <article>
+              <h4>A voz iorubá</h4>
+              <p>Do iorubá vieram palavras da fé e da mesa: <em>axé, orixá, acarajé</em> (de àkàrà-ọ̀jẹ̀), <em>abará, vatapá</em>. Cada termo é um arquivo: guarda pronúncia, crença e técnica de quem o trouxe.</p>
+            </article>
+            <article>
+              <h4>Os griôs, bibliotecas vivas</h4>
+              <p>Na África Ocidental, os griôs (djélis) memorizavam genealogias, tratados e epopeias inteiras — arquivos humanos de reinos mandingas. “Quando morre um velho na África, é uma biblioteca que arde”, resumiu o sábio Amadou Hampâté Bâ.</p>
+            </article>
+          </div>
+          <div class="africa-col">
+            <h3>Ciência e tecnologia</h3>
+            <p class="sub">Saber fazer, muito antes da travessia</p>
+            <article>
+              <h4>Metalurgia do ferro</h4>
+              <p>Forjas africanas fundiam e temperavam ferro havia mais de dois mil anos quando o tráfico começou. Nas Minas, africanos escravizados foram mão de obra especializada das lavras e das fundições — conheciam prospecção, bateia e fundição por experiência própria.</p>
+            </article>
+            <article>
+              <h4>Ouro antes do Brasil</h4>
+              <p>O Grande Zimbábue e os reinos do vale do Zambeze mineravam e exportavam ouro para o Índico séculos antes de 1500; no Sudão Ocidental, o ouro de Bambuk e Buré abastecia as rotas transaarianas que fizeram a fama de Mansa Musa, do Mali.</p>
+            </article>
+            <article>
+              <h4>Medicina e inoculação</h4>
+              <p>A variolação — inoculação preventiva contra a varíola — era praticada na África Ocidental e foi levada às Américas por africanos escravizados: em Boston, em 1721, foi Onesimus, homem escravizado, quem ensinou a técnica que salvou a cidade de uma epidemia.</p>
+            </article>
+          </div>
+          <div class="africa-col">
+            <h3>Pioneirismo</h3>
+            <p class="sub">Estados, letras e resistência</p>
+            <article>
+              <h4>Um rei que escrevia cartas</h4>
+              <p>D. Afonso I do Congo (início do séc. XVI) correspondia-se em português com reis e papas, mantinha escolas e embaixadas. A África de 1500 tinha diplomacia letrada — é esse mundo que a edição nº 4, “Galanga”, reconstrói.</p>
+            </article>
+            <article>
+              <h4>Tombuctu e seus manuscritos</h4>
+              <p>A Universidade de Sankoré e as bibliotecas de Tombuctu reuniram centenas de milhares de manuscritos de astronomia, medicina, direito e matemática — escritos em árabe e em línguas africanas em escrita ajami.</p>
+            </article>
+            <article>
+              <h4>Nzinga, a rainha estrategista</h4>
+              <p>No século XVII, Nzinga Mbandi, rainha de Ndongo e Matamba (Angola), negociou de igual para igual com portugueses e holandeses e resistiu por décadas — precursora das capitãs que a Kalunga celebra em Titita.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= O AUTOR ================= -->
+    <div class="strip" aria-hidden="true"><img src="../assets/capa-1.webp" alt="" loading="lazy" /><img src="../assets/capa-2.webp" alt="" loading="lazy" /><img src="../assets/capa-3.webp" alt="" loading="lazy" /><img src="../assets/capa-4.webp" alt="" loading="lazy" /><img src="../assets/capa-5.webp" alt="" loading="lazy" /><img src="../assets/capa-6.webp" alt="" loading="lazy" /></div>
+    <section id="autor">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">O autor</p>
+          <h2>Joelton Lima</h2>
+        </div>
+        <div class="author">
+          <figure>
+            <img id="autorImg" src="../assets/autor.webp" loading="lazy" alt="Retrato de Joelton Lima, autor da Kalunga, sorrindo, de óculos e camisa polo preta" />
+            <figcaption>Joelton Carneiro de Lima — antropólogo, geógrafo e autor.</figcaption>
+          </figure>
+          <div>
+            <h3>Quem escreve a Kalunga</h3>
+            <p class="quem">Professor, pesquisador e autor mineiro — publica como Joelton Lima.</p>
+            <p>Joelton Lima dedica cerca de duas décadas aos direitos de povos e comunidades tradicionais e ao estudo das africanidades. É essa pesquisa — em quilombos, arquivos e salas de aula — que alimenta cada página da Kalunga: a HQ nasce do encontro entre o rigor de quem estuda o tema e a vontade de ver os alunos pedindo a próxima edição.</p>
+            <p>Além da Kalunga, é autor de 13 livros — entre eles <em>O Islã em África: Historicidade e Geopolítica</em>, <em>Mascáfrica: Africanidades para Brasileiros</em> (com Rodrigo Corrêa Teixeira) e <em>Quem são os heróis da diáspora?</em> — e mantém o canal “Apenas 15 minutos”, de Humanidades para quem busca aprovação.</p>
+            <ul class="cv">
+              <li><b>Doutorando em Geografia</b> — PPG em Geografia / Tratamento da Informação Espacial da PUC Minas (bolsa FAPEMIG), com a tese “Paradoxo Quilombola”; ingresso em 1º lugar no processo seletivo.</li>
+              <li><b>Mestre em Relações Internacionais</b> — PUC Minas; dissertação sobre a geopolítica da expansão do Islã em África.</li>
+              <li><b>Graduado em Geografia</b> (PUC Minas).</li>
+              <li><b>Antropólogo consultor</b> em estudos socioambientais, com atuação junto a comunidades indígenas e tradicionais — Katuramã, Xukuru Kariri, Kamakã Mongoió e Arakuã — em direitos territoriais, justiça climática e reparação.</li>
+              <li><b>Docente desde 2008</b> e coordenador na rede estadual de Minas Gerais; professor/assistente na PUC Minas (2016–2019).</li>
+              <li><b>Palestrante convidado</b> do Tribunal Regional Federal da 6ª Região (2026), no evento “Cultura, Direitos e Realidade dos Povos Quilombolas”.</li>
+              <li><b>Reconhecimentos:</b> Professor Nota 10 e Professor Inovador (Sarzedo, 2023).</li>
+            </ul>
+            <p style="margin-top:18px;"><a class="btn btn-outline" href="http://lattes.cnpq.br/7584005672055835" target="_blank" rel="noopener">Currículo Lattes completo</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PARA ESCOLAS ================= -->
+    <section id="escolas" class="band">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Para escolas e secretarias</p>
+          <h2>A Kalunga na sua rede</h2>
+          <p>Obra autoral de fornecedor exclusivo, com nota fiscal e Suplemento Didático incluso — aquisição simples, implantação imediata e prestação de contas fácil.</p>
+        </div>
+        <div class="two-col">
+          <div>
+            <table class="price-table">
+              <tr><th>Formato</th><th>Condição</th><th>Preço</th></tr>
+              <tr><td>Coleção impressa (6 edições)</td><td>10 a 49 coleções</td><td>R$ 299,00</td></tr>
+              <tr><td>Coleção impressa (6 edições)</td><td>50 a 199 coleções</td><td>R$ 269,00</td></tr>
+              <tr><td>Coleção impressa (6 edições)</td><td>200 ou mais coleções</td><td>R$ 239,00</td></tr>
+              <tr><td>Licença digital — rede inteira</td><td>Conforme o tamanho da rede</td><td>R$ 4.990 a R$ 14.990</td></tr>
+            </table>
+            <p style="color:var(--ink-soft);font-size:.92rem;">Preço de capa de referência (varejo): R$ 59,90 por edição — coleção completa por R$ 359,40. Na licença digital, o custo por aluno/ano depende do tamanho da rede: menos de R$ 1 a partir de 12 mil alunos, e R$ 0,50 no teto da faixa de 30 mil alunos.</p>
+          </div>
+          <div>
+            <h3 style="margin-top:0;font-size:1.35rem;">Piloto para a sua rede</h3>
+            <p>Redes interessadas podem começar com um <strong>piloto em 3 a 5 escolas</strong>, com formação on-line de professores conduzida pelo próprio autor. É a forma mais rápida de ver a Kalunga funcionando em sala antes da aquisição completa.</p>
+            <p><a class="btn btn-dark" href="mailto:eusoujoeltonlima@gmail.com?subject=Kalunga%20%E2%80%94%20proposta%20para%20nossa%20rede">Pedir uma proposta</a> <a class="btn btn-gold" href="../licenca/">Conhecer a licença digital</a></p>
+            <p style="color:var(--ink-soft);font-size:.92rem;">Contato: eusoujoeltonlima@gmail.com</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJETO KALUNGA ================= -->
+    <section id="projeto">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Projeto Kalunga</p>
+          <h2>Leitura para crianças e jovens</h2>
+        </div>
+        <figure class="banner-img"><img src="../assets/e1-p01.webp" alt="Primeira página da edição nº 1 de Kalunga" loading="lazy" /><figcaption>A primeira página da edição nº 1 — a rede se apresenta.</figcaption></figure>
+        <div class="two-col">
+          <div>
+            <p>O <strong>Projeto Kalunga</strong> leva a coleção a crianças e jovens em alfabetização — em escolas, bibliotecas comunitárias e projetos de leitura, para que cada exemplar chegue às mãos de quem está aprendendo a ler o mundo.</p>
+            <p>Acompanhe o projeto no Instagram <a href="https://www.instagram.com/projeto.kalunga.oficial" target="_blank" rel="noopener">@projeto.kalunga.oficial</a>.</p>
+          </div>
+          </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div>
+          <b>KALUNGA — A TERCEIRA VIAGEM</b>
+          <p>Ficção histórica em quadrinhos de Joelton Lima. Uma rede secreta. Um reino de gente.</p>
+        </div>
+        <p>Contato do autor: <a href="mailto:eusoujoeltonlima@gmail.com">eusoujoeltonlima@gmail.com</a><br />
+        Canal <a href="https://whatsapp.com/channel/0029Vb84Tc80wak1Sd4nst3d" target="_blank" rel="noopener">“Apenas 15 minutos”</a> · <a href="https://www.instagram.com/projeto.kalunga.oficial" target="_blank" rel="noopener">@projeto.kalunga.oficial</a></p>
+      </div>
+    </footer>
+
+    <!-- ================= READER ================= -->
+    <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Leitor de prévia da edição">
+      <div class="reader-head">
+        <div class="t"><span id="readerTitle"></span><small id="readerSub"></small></div>
+        <button type="button" class="reader-close" id="readerClose" aria-label="Fechar leitor">✕</button>
+      </div>
+      <div class="reader-stage" id="readerStage">
+        <img id="readerImg" alt="" />
+        <div class="reader-end" id="readerEnd" hidden>
+          <h3>Fim da prévia</h3>
+          <p id="readerEndText"></p>
+          <div class="cta">
+            <a class="btn btn-gold" href="#escolas" id="readerEndSchools">Quero a coleção completa</a>
+            <button type="button" class="btn btn-ghost" id="readerEndClose">Voltar às edições</button>
+          </div>
+        </div>
+      </div>
+      <div class="reader-nav">
+        <button type="button" id="readerPrev" aria-label="Página anterior">‹</button>
+        <span class="reader-count" id="readerCount"></span>
+        <button type="button" id="readerNext" aria-label="Próxima página">›</button>
+      </div>
+    </div>
+
+    <script>
+      /* Manifesto de imagens embutidas (data URIs WebP): capas e as 10 primeiras
+         páginas de cada edição + foto do autor, para o HTML ser autossuficiente. */
+      var PAGINAS = {};
+      PAGINAS["autor"] = "../assets/autor.webp";
+      PAGINAS["capa-1"] = "../assets/capa-1.webp";
+      PAGINAS["capa-2"] = "../assets/capa-2.webp";
+      PAGINAS["capa-3"] = "../assets/capa-3.webp";
+      PAGINAS["capa-4"] = "../assets/capa-4.webp";
+      PAGINAS["capa-5"] = "../assets/capa-5.webp";
+      PAGINAS["capa-6"] = "../assets/capa-6.webp";
+      PAGINAS["e1-p01"] = "../assets/e1-p01.webp";
+      PAGINAS["e1-p02"] = "../assets/e1-p02.webp";
+      PAGINAS["e1-p03"] = "../assets/e1-p03.webp";
+      PAGINAS["e1-p04"] = "../assets/e1-p04.webp";
+      PAGINAS["e1-p05"] = "../assets/e1-p05.webp";
+      PAGINAS["e1-p06"] = "../assets/e1-p06.webp";
+      PAGINAS["e1-p07"] = "../assets/e1-p07.webp";
+      PAGINAS["e1-p08"] = "../assets/e1-p08.webp";
+      PAGINAS["e1-p09"] = "../assets/e1-p09.webp";
+      PAGINAS["e1-p10"] = "../assets/e1-p10.webp";
+      PAGINAS["e2-p01"] = "../assets/e2-p01.webp";
+      PAGINAS["e2-p02"] = "../assets/e2-p02.webp";
+      PAGINAS["e2-p03"] = "../assets/e2-p03.webp";
+      PAGINAS["e2-p04"] = "../assets/e2-p04.webp";
+      PAGINAS["e2-p05"] = "../assets/e2-p05.webp";
+      PAGINAS["e2-p06"] = "../assets/e2-p06.webp";
+      PAGINAS["e2-p07"] = "../assets/e2-p07.webp";
+      PAGINAS["e2-p08"] = "../assets/e2-p08.webp";
+      PAGINAS["e2-p09"] = "../assets/e2-p09.webp";
+      PAGINAS["e2-p10"] = "../assets/e2-p10.webp";
+      PAGINAS["e3-p01"] = "../assets/e3-p01.webp";
+      PAGINAS["e3-p02"] = "../assets/e3-p02.webp";
+      PAGINAS["e3-p03"] = "../assets/e3-p03.webp";
+      PAGINAS["e3-p04"] = "../assets/e3-p04.webp";
+      PAGINAS["e3-p05"] = "../assets/e3-p05.webp";
+      PAGINAS["e3-p06"] = "../assets/e3-p06.webp";
+      PAGINAS["e3-p07"] = "../assets/e3-p07.webp";
+      PAGINAS["e3-p08"] = "../assets/e3-p08.webp";
+      PAGINAS["e3-p09"] = "../assets/e3-p09.webp";
+      PAGINAS["e3-p10"] = "../assets/e3-p10.webp";
+      PAGINAS["e4-p01"] = "../assets/e4-p01.webp";
+      PAGINAS["e4-p02"] = "../assets/e4-p02.webp";
+      PAGINAS["e4-p03"] = "../assets/e4-p03.webp";
+      PAGINAS["e4-p04"] = "../assets/e4-p04.webp";
+      PAGINAS["e4-p05"] = "../assets/e4-p05.webp";
+      PAGINAS["e4-p06"] = "../assets/e4-p06.webp";
+      PAGINAS["e4-p07"] = "../assets/e4-p07.webp";
+      PAGINAS["e4-p08"] = "../assets/e4-p08.webp";
+      PAGINAS["e4-p09"] = "../assets/e4-p09.webp";
+      PAGINAS["e4-p10"] = "../assets/e4-p10.webp";
+      PAGINAS["e5-p01"] = "../assets/e5-p01.webp";
+      PAGINAS["e5-p02"] = "../assets/e5-p02.webp";
+      PAGINAS["e5-p03"] = "../assets/e5-p03.webp";
+      PAGINAS["e5-p04"] = "../assets/e5-p04.webp";
+      PAGINAS["e5-p05"] = "../assets/e5-p05.webp";
+      PAGINAS["e5-p06"] = "../assets/e5-p06.webp";
+      PAGINAS["e5-p07"] = "../assets/e5-p07.webp";
+      PAGINAS["e5-p08"] = "../assets/e5-p08.webp";
+      PAGINAS["e5-p09"] = "../assets/e5-p09.webp";
+      PAGINAS["e5-p10"] = "../assets/e5-p10.webp";
+      PAGINAS["e6-p01"] = "../assets/e6-p01.webp";
+      PAGINAS["e6-p02"] = "../assets/e6-p02.webp";
+      PAGINAS["e6-p03"] = "../assets/e6-p03.webp";
+      PAGINAS["e6-p04"] = "../assets/e6-p04.webp";
+      PAGINAS["e6-p05"] = "../assets/e6-p05.webp";
+      PAGINAS["e6-p06"] = "../assets/e6-p06.webp";
+      PAGINAS["e6-p07"] = "../assets/e6-p07.webp";
+      PAGINAS["e6-p08"] = "../assets/e6-p08.webp";
+      PAGINAS["e6-p09"] = "../assets/e6-p09.webp";
+      PAGINAS["e6-p10"] = "../assets/e6-p10.webp";
+    </script>
+    <script>
+      /* ============ Edições + leitor ============ */
+      var EDICOES = [
+        { n: 1, titulo: "A terceira viagem", capa: "capa-1",
+          sinopse: "O capitão-do-mato fecha a estrada do Rio amanhã, com revista em todas as tropas. A rede tem uma noite para fazer a terceira viagem — e Bimba, Peba, Titita, Chico Rei, Efigênia e um velho cego que tudo escuta entram em movimento." },
+        { n: 2, titulo: "A luz na serra", capa: "capa-2",
+          sinopse: "Bimba é atacado por saber demais e chega ferido à casa de Chico Rei. A rede acorda — e, na choça do velho cego, começa o despertar da herança de Oxóssi, Xangô e Nanã que dorme em Peba. Força que cobra seu preço no corpo." },
+        { n: 3, titulo: "A jogadora", capa: "capa-3",
+          sinopse: "Três anos antes: como Titita, a serva letrada de um barão, arrancou a própria liberdade de um testamento escondido pelo tabelião — e se tornou a capitã que cruza a serra sob a chuva. Ela não é a peça. É a jogadora." },
+        { n: 4, titulo: "Galanga", capa: "capa-4",
+          sinopse: "A origem de Chico Rei: Galanga, rei no Congo, perde a rainha e a filha no tumbeiro, desce às lavras de Vila Rica e, com ouro escondido na carapinha e um santo de pau oco, liberta os seus um por um — até fundar um reino de gente." },
+        { n: 5, titulo: "A carta chega ao Rio", capa: "capa-5",
+          sinopse: "1748. A denúncia do tabelião chega ao Rio e o contratador Anselmo financia uma expedição, com o capitão-do-mato Baltazar Ferraz à frente. A rede esvazia a serra, atravessa o povo na procissão e vence as buscas sem dar um tiro." },
+        { n: 6, titulo: "O primeiro Meia-Légua", capa: "capa-6",
+          sinopse: "A origem do velho cego: Benedito Meia-Légua, mestre de armadilhas e enganação, o homem que as fontes registraram como morto num tronco incendiado em São Mateus. As fontes não sabiam de tudo: Meia-Légua não é um homem. É um manto." }
+      ];
+
+      document.getElementById("heroImg").src = PAGINAS["capa-1"];
+      document.getElementById("autorImg").src = PAGINAS["autor"];
+
+      var edsBox = document.getElementById("eds");
+      EDICOES.forEach(function (ed) {
+        var card = document.createElement("article");
+        card.className = "ed";
+        card.innerHTML =
+          '<img src="' + PAGINAS[ed.capa] + '" alt="Capa da edição nº ' + ed.n + ' de Kalunga — ' + ed.titulo + '" loading="lazy" />' +
+          '<div class="body">' +
+            '<p class="num">Edição nº ' + ed.n + '</p>' +
+            '<h3>' + ed.titulo + '</h3>' +
+            '<p class="sinopse">' + ed.sinopse + '</p>' +
+            '<p class="meta">42 páginas coloridas · R$ 59,90</p>' +
+            '<button type="button" class="btn btn-gold" data-ler="' + ed.n + '">Ler as 10 primeiras páginas</button>' +
+          '</div>';
+        edsBox.appendChild(card);
+      });
+
+      var reader = document.getElementById("reader");
+      var readerImg = document.getElementById("readerImg");
+      var readerEnd = document.getElementById("readerEnd");
+      var readerTitle = document.getElementById("readerTitle");
+      var readerSub = document.getElementById("readerSub");
+      var readerCount = document.getElementById("readerCount");
+      var btnPrev = document.getElementById("readerPrev");
+      var btnNext = document.getElementById("readerNext");
+      var cur = { ed: null, idx: 0 }; /* idx 0 = capa; 1..10 = páginas */
+
+      function pad2(x) { return (x < 10 ? "0" : "") + x; }
+
+      function openReader(n) {
+        cur.ed = EDICOES[n - 1];
+        cur.idx = 0;
+        readerTitle.textContent = "Kalunga — Edição nº " + cur.ed.n + ": " + cur.ed.titulo;
+        readerSub.textContent = "Prévia gratuita · capa + 10 primeiras páginas";
+        document.getElementById("readerEndText").textContent =
+          "Você leu as 10 primeiras páginas de “" + cur.ed.titulo + "”. A edição completa tem 42 páginas — e a coleção, seis edições que se amarram numa só rede.";
+        reader.classList.add("open");
+        document.body.style.overflow = "hidden";
+        renderPage();
+      }
+      function closeReader() {
+        reader.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      function renderPage() {
+        var isEnd = cur.idx > 10;
+        readerImg.hidden = isEnd;
+        readerEnd.hidden = !isEnd;
+        if (!isEnd) {
+          readerImg.src = cur.idx === 0
+            ? PAGINAS[cur.ed.capa]
+            : PAGINAS["e" + cur.ed.n + "-p" + pad2(cur.idx)];
+          readerImg.alt = cur.idx === 0
+            ? "Capa da edição nº " + cur.ed.n
+            : "Página " + cur.idx + " da edição nº " + cur.ed.n + " de Kalunga";
+          readerCount.textContent = cur.idx === 0 ? "Capa" : "Página " + cur.idx + " de 10";
+        } else {
+          readerCount.textContent = "Fim da prévia";
+        }
+        btnPrev.disabled = cur.idx === 0;
+        btnNext.disabled = isEnd;
+      }
+      btnPrev.addEventListener("click", function () { if (cur.idx > 0) { cur.idx--; renderPage(); } });
+      btnNext.addEventListener("click", function () { if (cur.idx <= 10) { cur.idx++; renderPage(); } });
+      document.getElementById("readerClose").addEventListener("click", closeReader);
+      document.getElementById("readerEndClose").addEventListener("click", closeReader);
+      document.getElementById("readerEndSchools").addEventListener("click", closeReader);
+      document.addEventListener("keydown", function (e) {
+        if (!reader.classList.contains("open")) return;
+        if (e.key === "Escape") closeReader();
+        if (e.key === "ArrowRight") btnNext.click();
+        if (e.key === "ArrowLeft") btnPrev.click();
+      });
+      document.getElementById("readerStage").addEventListener("click", function (e) {
+        if (e.target === this && cur.idx <= 10) { cur.idx++; renderPage(); }
+      });
+      edsBox.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-ler]");
+        if (b) openReader(parseInt(b.getAttribute("data-ler"), 10));
+      });
+
+      /* ============ Quiz Certo ou Errado ============ */
+      var PERGUNTAS = [
+        { tag: "História · O ciclo do ouro",
+          q: "O ouro das Minas foi descoberto no fim do século XVII, e Vila Rica se tornou o coração do ciclo do ouro.",
+          certo: true,
+          why: "As descobertas de ouro de aluvião datam de 1693–1695. Em poucas décadas, Vila Rica (hoje Ouro Preto) era uma das cidades mais ricas e populosas da América portuguesa.",
+          kalunga: "É na Vila Rica de 1748 que a rede da Kalunga opera — entre igrejas de ouro e estradas vigiadas." },
+        { tag: "Geografia · As lavras",
+          q: "Nas lavras, o ouro de aluvião era retirado principalmente dos rios, ribeirões e cascalhos.",
+          certo: true,
+          why: "O ouro de aluvião se deposita nos leitos e margens dos cursos d'água e nos cascalhos. Era garimpado com bateia — trabalho pesado, feito majoritariamente por africanos escravizados.",
+          kalunga: "Na edição nº 4, Galanga aprende os segredos da lavra — e usa esse saber para libertar os seus." },
+        { tag: "História · Impostos da Coroa",
+          q: "O Quinto era um imposto de 20% sobre todo o ouro extraído, devido à Coroa portuguesa.",
+          certo: true,
+          why: "Um quinto = 20%. O ouro em pó devia ser levado às Casas de Fundição, onde era quintado e transformado em barras marcadas. Sonegar o quinto era crime grave.",
+          kalunga: "É para escapar desse controle que surgem truques como o ouro na carapinha e o santo do pau oco, na edição nº 4." },
+        { tag: "História · Diamantes",
+          q: "Os diamantes do Arraial do Tijuco podiam ser garimpados livremente por qualquer pessoa desde a descoberta.",
+          certo: false,
+          why: "Errado: depois da descoberta (1729), a Coroa demarcou o Distrito Diamantino e proibiu a entrada sem licença, criando um dos regimes mais fechados da colônia, com intendente próprio e controle absoluto.",
+          kalunga: "Controle e vigilância são o ar que a serra respira na Kalunga — daí a rede precisar de sinais, senhas e lamparinas." },
+        { tag: "História · Irmandades negras",
+          q: "As irmandades de Nossa Senhora do Rosário dos Pretos reuniam apenas pessoas brancas.",
+          certo: false,
+          why: "Errado: eram irmandades de africanos e afrodescendentes. Elegiam reis e rainhas do Congo, faziam festas, enterravam seus mortos com dignidade e juntavam recursos para comprar alforrias.",
+          kalunga: "A Irmã Efigênia é o elo da rede com as irmandades — e o Reinado de Chico Rei nasce do Rosário, na edição nº 4." },
+        { tag: "Geografia · O mapa da colônia",
+          q: "A capitania de Minas Gerais foi criada em 1720, separada da capitania de São Paulo.",
+          certo: true,
+          why: "Certo. O crescimento explosivo da mineração levou a Coroa a criar uma capitania própria para as Minas em 1720, com governador e administração voltados a controlar o ouro.",
+          kalunga: "É essa capitania — rica, vigiada e cheia de estradas — que a rede atravessa de ponta a ponta." },
+        { tag: "História · Inconfidência",
+          q: "A Inconfidência Mineira foi denunciada em 1789, e Tiradentes foi um de seus envolvidos.",
+          certo: true,
+          why: "A conspiração contra a derrama (a cobrança forçada dos quintos atrasados) foi delatada em 1789. Joaquim José da Silva Xavier, o Tiradentes, foi executado no Rio de Janeiro em 1792.",
+          kalunga: "A Kalunga se passa algumas décadas antes — mas já mostra as Minas fervendo entre impostos, denúncias e redes secretas." },
+        { tag: "Geografia · Quilombos",
+          q: "Os quilombos existiam apenas no litoral, longe das rotas do ouro e das serras de Minas.",
+          certo: false,
+          why: "Errado: Minas Gerais teve inúmeros quilombos nas serras e vales — como o Quilombo do Ambrósio, um dos maiores do século XVIII, destruído por expedições militares. Havia quilombos por todo o Brasil escravista.",
+          kalunga: "É para quilombos escondidos na serra que a rede conduz os fugitivos, edição após edição." },
+        { tag: "Cultura · A palavra kalunga",
+          q: "“Kalunga”, palavra de origem banto, pode significar o mar e a linha que separa o mundo dos vivos do mundo dos ancestrais.",
+          certo: true,
+          why: "Nas cosmologias do Congo e de Angola, a kalunga é a fronteira aquática entre os dois mundos. O Atlântico virou, para os deportados, a grande kalunga — a travessia entre a vida de antes e a vida de depois.",
+          kalunga: "Daí o título da obra: A terceira viagem é a travessia de volta — da escravidão para a liberdade." },
+        { tag: "História · Quem veio no tumbeiro",
+          q: "Grande parte dos africanos trazidos para as Minas no século XVIII era de origem centro-africana — Congo e Angola.",
+          certo: true,
+          why: "Certo. Desembarcados sobretudo pelo Rio de Janeiro, os centro-africanos (bantos) foram majoritários em Minas — e marcaram a língua, a fé, a música e as técnicas da região.",
+          kalunga: "Galanga, o Chico Rei da edição nº 4, é um rei do Congo — e carrega esse mundo inteiro para dentro da lavra." }
+      ];
+
+      var qi = 0, qScore = 0, qAnswered = false;
+      var elTag = document.getElementById("quizTag"), elQ = document.getElementById("quizQ"),
+          elStep = document.getElementById("quizStep"), elScore = document.getElementById("quizScore"),
+          elBar = document.getElementById("quizBar"), elFb = document.getElementById("quizFeedback"),
+          elVerdict = document.getElementById("quizVerdict"), elWhy = document.getElementById("quizWhy"),
+          elKal = document.getElementById("quizKalunga"), elNext = document.getElementById("quizNext"),
+          bC = document.getElementById("btnCerto"), bE = document.getElementById("btnErrado"),
+          quizMain = document.getElementById("quizMain"), quizEnd = document.getElementById("quizEnd");
+
+      function showQuestion() {
+        qAnswered = false;
+        var p = PERGUNTAS[qi];
+        elStep.textContent = "Pergunta " + (qi + 1) + " de " + PERGUNTAS.length;
+        elScore.textContent = qScore;
+        elBar.style.width = (qi / PERGUNTAS.length * 100) + "%";
+        elTag.textContent = p.tag;
+        elQ.textContent = "“" + p.q + "”";
+        elFb.className = "quiz-feedback";
+        elNext.className = "btn btn-gold quiz-next";
+        bC.disabled = bE.disabled = false;
+        bC.className = bE.className = "";
+      }
+      function answer(userSaysCerto) {
+        if (qAnswered) return;
+        qAnswered = true;
+        var p = PERGUNTAS[qi];
+        var ok = userSaysCerto === p.certo;
+        if (ok) qScore++;
+        elScore.textContent = qScore;
+        elBar.style.width = ((qi + 1) / PERGUNTAS.length * 100) + "%";
+        bC.disabled = bE.disabled = true;
+        var picked = userSaysCerto ? bC : bE;
+        picked.className = ok ? "picked-ok" : "picked-bad";
+        elVerdict.textContent = ok ? "✓ Isso mesmo!" : "✗ Não foi dessa vez — a afirmação é " + (p.certo ? "CERTA" : "ERRADA") + ".";
+        elVerdict.className = "verdict " + (ok ? "ok" : "bad");
+        elWhy.textContent = p.why;
+        elKal.textContent = "Na Kalunga: " + p.kalunga;
+        elFb.className = "quiz-feedback show";
+        elNext.textContent = qi === PERGUNTAS.length - 1 ? "Ver o resultado →" : "Próxima →";
+        elNext.className = "btn btn-gold quiz-next show";
+      }
+      bC.addEventListener("click", function () { answer(true); });
+      bE.addEventListener("click", function () { answer(false); });
+      elNext.addEventListener("click", function () {
+        if (qi < PERGUNTAS.length - 1) { qi++; showQuestion(); }
+        else {
+          quizMain.hidden = true;
+          quizEnd.hidden = false;
+          elStep.textContent = "Partida concluída";
+          document.getElementById("quizFinal").textContent = qScore + " de " + PERGUNTAS.length;
+          var msg;
+          if (qScore === 10) msg = "Dez lamparinas acesas! Você conhece a serra como a própria rede. Agora é ler a Kalunga e ver essas histórias ganharem rosto.";
+          else if (qScore >= 7) msg = "A rede aprovaria: você já enxerga longe na serra. Nas edições da Kalunga, cada um desses temas vira aventura.";
+          else if (qScore >= 4) msg = "Bom começo — a serra guarda mais segredos. A aba Estudar e as edições da Kalunga foram feitas para revelá-los.";
+          else msg = "Toda rede começa com um primeiro sinal. Passe na aba Estudar, leia as prévias e volte para acender mais lamparinas.";
+          document.getElementById("quizFinalMsg").textContent = msg;
+        }
+      });
+      document.getElementById("quizRestart").addEventListener("click", function () {
+        qi = 0; qScore = 0;
+        quizEnd.hidden = true;
+        quizMain.hidden = false;
+        showQuestion();
+      });
+      showQuestion();
+
+      </script>
+  </body>
+</html>
